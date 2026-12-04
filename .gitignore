@@ -14,10 +14,9 @@ RorLhand.py
 # Sayandeep Biswas - local GestureFlow files
 .venv/
 Testing/
-Resource/
+Ignore/
 merge_dataset_v6.py
-model_train_test_v6.py
-
+model_train_test_v6.p
 #Saumabrata Saha - local GestureFlow files
 .venv/
 testing/

@@ -1,0 +1,24 @@
+GestureFlow - MLP MODEL CONFIGURATION V7
+======================================================================
+
+Training CSV: L:\Github\GestureFlow\Backend\merged_dataset\Sayandeep(Train)_merged.csv
+Testing CSV: L:\Github\GestureFlow\Backend\merged_dataset\Adipsha_merged.csv
+Training user: Sayandeep(Train)
+Testing user: Adipsha
+Schema: Collection (122 features)
+Features: 122
+Numeric features: 108
+Categorical features: 14
+Trained labels: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z
+Handedness: observed slots only; incompatible predictions are rejected.
+
+hidden_layer_sizes: (128, 64, 32)
+activation: tanh
+solver: adam
+alpha: 0.0001
+batch_size: 32
+learning_rate_init: 0.001
+tol: 3e-05
+max_iter: 500
+random_state: 42
+early_stopping: False
