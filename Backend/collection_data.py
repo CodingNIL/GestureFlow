@@ -1,4 +1,4 @@
-"""GestureFlow Collection Data V7: webcam and imported-video gesture collection.
+"""GestureFlow data collection: webcam and imported-video gesture collection.
 
 Records live camera video in selfie orientation. Imported videos are assumed
 already mirrored and processed as saved. Uses 122 timestamp-free CSV features.
@@ -39,7 +39,8 @@ Y_VARIATION_THRESHOLD = 0.025
 DEFAULT_SAMPLE_TARGET = 100
 SNAPSHOT_EVERY = 1          # exactly one image per accepted sample
 START_DELAY_SECONDS = 3  # only for live camera; recorded video is processed from frame 1
-DUPLICATE_RMS_THRESHOLD = 0.012  # normalized XY landmark RMS vs ANY saved sample
+DUPLICATE_RMS_THRESHOLD = 0.012  # normalized XY landmark RMS vs recent saved samples
+DUPLICATE_HISTORY_SIZE = 5      # compare against the last 5 saved samples (per signer and letter)
 VIDEO_FPS_FALLBACK = 30.0
 BASE_FOLDER = Path(__file__).resolve().parent
 
@@ -419,7 +420,7 @@ def load_existing_data(csv_file):
         raise ValueError(
             f'The existing CSV has a different column schema:\n{csv_file}\n'
             'For safety it was NOT modified. Back it up and convert it to '
-            f'the {len(COLUMN_INDEX)}-column V7 format (without Timestamp) before continuing.'
+            f'the {len(COLUMN_INDEX)}-column format (without Timestamp) before continuing.'
         )
     return df.values.tolist()
 
@@ -468,7 +469,7 @@ def landmark_vector_from_row(row, alphabet):
 
 
 def is_near_duplicate(candidate, previous_vectors):
-    """Reject near-identical captured landmarks, even if a pose comes back later."""
+    """Reject landmarks nearly identical to any of the recent saved samples given."""
     if candidate is None:
         return True
     threshold_squared = DUPLICATE_RMS_THRESHOLD ** 2 * len(candidate)
@@ -640,7 +641,7 @@ def make_video_writer(user_dir, username, alphabet, frame, camera):
 # -------------------- FRAME PROCESSING --------------------
 
 def process_frame(frame, hands, trackers, alphabet, locked_side):
-    """Extract V7 landmarks, unchanged 3D finger states, and signed X/Y offsets."""
+    """Extract landmarks, unchanged 3D finger states, and signed X/Y offsets."""
     rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     results = hands.process(rgb_frame)
     detected = {}
@@ -708,10 +709,12 @@ def collect_from_video(
 ):
     """Extract samples in selfie orientation, including on imported-video replay."""
     current_count = len(existing_rows)
-    seen_vectors = [
-        vec for row in existing_rows
-        if (vec := landmark_vector_from_row(row, alphabet)) is not None
-    ]
+    # Only the most recent saved samples are kept; older ones drop out automatically.
+    seen_vectors = deque(
+        (vec for row in existing_rows
+         if (vec := landmark_vector_from_row(row, alphabet)) is not None),
+        maxlen=DUPLICATE_HISTORY_SIZE,
+    )
     locked_side = saved_hand_label(existing_rows) if alphabet in ONE_HAND_ALPHABETS else None
     trackers = {'Left': FingerTracker(), 'Right': FingerTracker()}
     wrist_anchor = None  # compare against last accepted sample, not every successive frame
@@ -764,7 +767,7 @@ def collect_from_video(
                     if not replay_capture.isOpened():
                         raise OSError(f'Cannot replay archived video: {replay_path}')
                     capture = replay_capture
-                    # Keep the last wrist anchor and all duplicate history, but
+                    # Keep the last wrist anchor and recent duplicate history, but
                     # reset tracking for the jump from the end to the start.
                     wrist_anchor = last_accepted_wrists
                     for tracker in trackers.values():
@@ -795,7 +798,7 @@ def collect_from_video(
                     wrist_anchor = None
                 elif data_row is None:
                     if pass_number == 1:
-                        wrist_anchor = None  # V6 requires a fresh baseline on re-entry.
+                        wrist_anchor = None  # Require a fresh baseline on re-entry.
                 else:
                     wrists = current_wrists(detected)
                     if wrist_anchor is None:
@@ -872,7 +875,7 @@ def collect_from_video(
 
 def print_csv_abbreviations():
     """Print column abbreviations ONCE at startup, before asking username."""
-    print("\nCSV FEATURE ABBREVIATIONS (V7)")
+    print("\nCSV FEATURE ABBREVIATIONS")
     print("  Lx0/Ly0 ... Lx20/Ly20 : Left-hand landmark 0-20 X/Y")
     print("  Rx0/Ry0 ... Rx20/Ry20 : Right-hand landmark 0-20 X/Y")
     print("  TILx, TILy : Thumb-to-Index Left, X/Y (index tip 8 minus thumb tip 4)")
@@ -898,7 +901,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args(argv)
     print('=' * 68)
-    print('GESTUREFLOW - COLLECTION DATA V7')
+    print('GESTUREFLOW - DATA COLLECTION')
     print('One-hand alphabets: C, O, I, L, U, V')
     print('All other alphabets require both hands at the same time.')
     print('Both wrist X and Y movement must reach 0.025 since the last accepted pose.')

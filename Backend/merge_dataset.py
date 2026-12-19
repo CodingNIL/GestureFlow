@@ -1,8 +1,8 @@
-"""GestureFlow - Merge Dataset Version 7.
+"""GestureFlow - Merge Dataset.
 
-Merge raw V7 alphabet CSVs per user into 122 ordered features and one label.
-The preceding 162-column V7 schema is accepted and projected to 122.
-Prompt for the number of users and their V7 user-folder paths.
+Merge raw alphabet CSVs per user into 122 ordered features and one label.
+The archived 162-column schema is accepted and projected to 122.
+Prompt for the number of users and their user-folder paths.
 Write one Username_merged.csv per user to merged_dataset.
 Original datasets, videos, and snapshots are never modified.
 
@@ -53,7 +53,7 @@ FEATURE_COLUMNS = get_csv_columns()
 LEGACY_FINGERTIP_PAIRS = ("TI", "TM", "TR", "TL", "IM", "IR", "IL", "MR", "ML", "RL")
 
 
-def archived_v7_columns():
+def archived_162_columns():
     columns = []
     for column in FEATURE_COLUMNS:
         columns.append(column)
@@ -67,7 +67,7 @@ def archived_v7_columns():
     return columns
 
 
-ARCHIVED_V7_COLUMNS = archived_v7_columns()
+ARCHIVED_162_COLUMNS = archived_162_columns()
 
 
 def ask_number_of_users():
@@ -85,7 +85,7 @@ def ask_number_of_users():
 
 
 def find_user_dataset(path_text):
-    """Accept a V7 user directory or its nested Username_Dataset directory."""
+    """Accept a user directory or its nested Username_Dataset directory."""
     cleaned = path_text.strip().strip('"').strip("'").strip()
     if not cleaned:
         raise ValueError("No folder path was entered.")
@@ -106,7 +106,7 @@ def find_user_dataset(path_text):
             if len(matches) != 1:
                 raise ValueError(
                     "Cannot uniquely locate Username_Dataset in that folder. "
-                    "Provide the user folder created by Collection V7 "
+                    "Provide the user folder created by collection_data.py "
                     r"(e.g. L:\Github\GestureFlow\Sayandeep)."
                 )
             dataset_folder = matches[0]
@@ -140,7 +140,7 @@ def ask_user_folders(count):
     seen_names = set()
     for index in range(1, count + 1):
         while True:
-            raw = input(f"Enter V7 USER folder path for user {index}/{count}: ")
+            raw = input(f"Enter USER folder path for user {index}/{count}: ")
             try:
                 username, dataset_folder = find_user_dataset(raw)
                 if not alphabet_csv_files(dataset_folder):
@@ -176,13 +176,13 @@ def merge_one_user(username, dataset_folder):
         if "label" in frame.columns:
             raise ValueError(
                 f"{path} already has a 'label' column. "
-                "Expected a raw A.csv-Z.csv from Collection V7."
+                "Expected a raw A.csv-Z.csv from collection_data.py."
             )
 
-        if list(frame.columns) not in (FEATURE_COLUMNS, ARCHIVED_V7_COLUMNS):
+        if list(frame.columns) not in (FEATURE_COLUMNS, ARCHIVED_162_COLUMNS):
             raise ValueError(
                 f"Unsupported headers in {path}. Expected the 122-column collection "
-                "schema or the preceding 162-column V7 schema, in order."
+                "schema or the archived 162-column schema, in order."
             )
         frame = frame.loc[:, FEATURE_COLUMNS].copy()
         frame["label"] = path.stem.upper()
@@ -220,7 +220,7 @@ def write_merged_csv(frame, output_path, *, replace_existing):
 
 def main(*, replace_existing=False):
     print("=" * 70)
-    print("GESTUREFLOW - MERGE DATASET VERSION 7")
+    print("GESTUREFLOW - MERGE DATASET")
     print("One CSV per user; no Timestamp; alphabet label in the last column.")
     print("=" * 70)
 

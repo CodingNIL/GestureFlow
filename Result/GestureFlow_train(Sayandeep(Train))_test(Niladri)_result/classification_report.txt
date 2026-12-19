@@ -1,0 +1,47 @@
+GestureFlow - MLP TRAIN AND TEST VERSION 7
+======================================================================
+
+Training dataset: L:\Github\GestureFlow\Backend\merged_dataset\Sayandeep(Train)_merged.csv
+Testing dataset: L:\Github\GestureFlow\Backend\merged_dataset\Niladri_merged.csv
+Training user: Sayandeep(Train)
+Testing user: Niladri
+Training rows: 7800
+Testing rows: 2600
+Schema: Collection (122 features)
+Test accuracy: 98.9231%
+Rejected hand patterns (counted as errors): 0
+
+Classification report
+======================================================================
+              precision    recall  f1-score   support
+
+           A     0.9804    1.0000    0.9901       100
+           B     1.0000    1.0000    1.0000       100
+           C     0.9429    0.9900    0.9659       100
+           D     1.0000    0.9900    0.9950       100
+           E     1.0000    1.0000    1.0000       100
+           F     1.0000    1.0000    1.0000       100
+           G     1.0000    1.0000    1.0000       100
+           H     1.0000    1.0000    1.0000       100
+           I     0.9896    0.9500    0.9694       100
+           J     0.9340    0.9900    0.9612       100
+           K     1.0000    1.0000    1.0000       100
+           L     0.9901    1.0000    0.9950       100
+           M     0.9894    0.9300    0.9588       100
+           N     0.9346    1.0000    0.9662       100
+           O     1.0000    0.9900    0.9950       100
+           P     0.9901    1.0000    0.9950       100
+           Q     0.9901    1.0000    0.9950       100
+           R     0.9901    1.0000    0.9950       100
+           S     1.0000    1.0000    1.0000       100
+           T     1.0000    0.9900    0.9950       100
+           U     1.0000    1.0000    1.0000       100
+           V     1.0000    0.9900    0.9950       100
+           W     1.0000    0.9900    0.9950       100
+           X     1.0000    1.0000    1.0000       100
+           Y     1.0000    0.9100    0.9529       100
+           Z     1.0000    1.0000    1.0000       100
+
+    accuracy                         0.9892      2600
+   macro avg     0.9897    0.9892    0.9892      2600
+weighted avg     0.9897    0.9892    0.9892      2600

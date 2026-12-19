@@ -307,7 +307,7 @@ def train_and_test(train_path, test_path):
 
     save_confusion_plot(y_test, predictions, classes, matrix_file, train_user, test_user)
     report_file.write_text(
-        "GestureFlow - MLP TRAIN AND TEST VERSION 7\n" + "=" * 70 + "\n\n"
+        "GestureFlow - MLP TRAIN AND TEST\n" + "=" * 70 + "\n\n"
         + f"Training dataset: {train_path}\nTesting dataset: {test_path}\n"
         + f"Training user: {train_user}\nTesting user: {test_user}\n"
         + f"Training rows: {len(train)}\nTesting rows: {len(test)}\n"
@@ -327,7 +327,7 @@ def train_and_test(train_path, test_path):
     joblib.dump(model, model_file)
     joblib.dump(label_encoder, encoder_file)
     config_file.write_text(
-        "GestureFlow - MLP MODEL CONFIGURATION V7\n" + "=" * 70 + "\n\n"
+        "GestureFlow - MLP MODEL CONFIGURATION\n" + "=" * 70 + "\n\n"
         + f"Training CSV: {train_path}\nTesting CSV: {test_path}\n"
         + f"Training user: {train_user}\nTesting user: {test_user}\n"
         + f"Schema: {train_schema}\nFeatures: {len(features)}\n"
