@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GestureFlow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div class="brand">
+        <h1>GestureFlow</h1>
+      </div>
+      <p id="status" class="error" hidden></p>
+    </header>
+
+    <main class="layout">
+      <section class="card camera-card">
+        <div class="stage" id="stage">
+          <canvas id="view" width="640" height="480"></canvas>
+          <video id="cam" playsinline muted></video>
+          <div class="placeholder" id="placeholder">
+            <button class="btn btn-primary" id="startBtn" type="button">Start camera</button>
+            <p class="error" id="camError" hidden></p>
+          </div>
+        </div>
+        <button class="btn btn-soft stop" id="stopBtn" type="button" hidden>Stop camera</button>
+      </section>
+
+      <section class="side">
+        <div class="card result-card" aria-live="polite">
+          <h2>Letter</h2>
+          <div class="dial" id="dial">
+            <svg viewBox="0 0 200 200" class="ring" aria-hidden="true">
+              <circle cx="100" cy="100" r="90" class="ring-bg"/>
+              <circle cx="100" cy="100" r="90" class="ring-fg" id="ringFg" transform="rotate(-90 100 100)"/>
+            </svg>
+            <div class="letter idle" id="letter">?</div>
+          </div>
+          <div class="conf" id="conf" aria-live="polite">
+            <div class="conf-bar"><span id="confFill"></span></div>
+            <p class="conf-text">Confidence <b id="confPct">--</b></p>
+          </div>
+          <p class="message" id="message">&nbsp;</p>
+        </div>
+
+        <div class="card word-card">
+          <h2>Word</h2>
+          <div class="word" id="word"></div>
+          <p class="hint" id="hint" role="status" hidden></p>
+          <div class="word-actions">
+            <button class="btn btn-soft" id="spaceBtn" type="button">Space</button>
+            <button class="btn btn-soft" id="backBtn" type="button">Backspace</button>
+            <button class="btn btn-soft" id="clearBtn" type="button">Clear</button>
+            <div class="split" id="split">
+              <button class="btn btn-primary split-main" id="speakBtn" type="button">Speak</button>
+              <button class="btn btn-primary split-arrow" id="modeBtn" type="button" aria-label="Speech mode" aria-haspopup="menu" aria-expanded="false">
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="menu" id="modeMenu" role="menu" hidden>
+                <button type="button" role="menuitemradio" aria-checked="true" id="manualBtn">Manual</button>
+                <button type="button" role="menuitemradio" aria-checked="false" id="autoBtn">Auto</button>
+                <div class="menu-sep"></div>
+                <p class="menu-note" id="voiceNote">Voice: &hellip;</p>
+                <div id="voiceList" role="group" aria-label="Voice"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="disclaimer">
+      <p>Disclaimer: GestureFlow is an early prototype. It recognises only the A&ndash;Z Indian Sign Language hand signs, using 122 engineered hand features.</p>
+      <p>A mini project made under the guidance of Subhajyoti Barman, Techno India University.</p>
+      <p>&copy; 2026 Techno India University. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="vendor/mediapipe-hands/hands.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

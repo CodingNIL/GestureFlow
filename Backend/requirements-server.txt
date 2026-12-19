@@ -1,0 +1,8 @@
+# Slim dependencies for hosting Backend/gesture_api.py (e.g. on Render).
+# Versions match the environment the model was trained in; the saved model needs scikit-learn 1.6.1.
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.17.1
+joblib==1.4.2
+threadpoolctl==3.8.0
