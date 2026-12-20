@@ -2,6 +2,8 @@
 
 **Real-time Indian Sign Language (ISL) A-Z alphabet recognition from a webcam, built on 122 engineered hand features.**
 
+> A mini project of the 3rd year (5th semester), B.Tech in Computer Science and Business Systems (CSBS), Department of CSBS, Techno India University, West Bengal, under the guidance of Subhajyoti Barman, Assistant Professor.
+
 GestureFlow is a research prototype. It watches your hand through the webcam, turns the 21 MediaPipe hand landmarks of each hand into 122 engineered features, and a small neural network (MLP) predicts which of the 26 ISL alphabet signs you are making. Letters you hold are added to a word, and a built-in auto-correct fixes common slips when you finish the word.
 
 - **Live demo:** https://gestureflow-sigma.vercel.app
@@ -156,6 +158,14 @@ The landmark dataset is public on Kaggle: https://www.kaggle.com/datasets/niladr
 - **Signer-independent split:** the model is trained on one signer (7,800 samples) and tested on four signers it has never seen (10,400 samples).
 - Each row holds the 122 features and the letter label. The merged per-signer CSVs are in `Result/merged_dataset/`.
 
+### Get the dataset
+
+1. Open the Kaggle link above: https://www.kaggle.com/datasets/niladrisarkar2006/gestureflow-isl-dataset
+2. Sign in to Kaggle and click **Download**.
+3. Unzip the download and put the per-signer CSV files (`<Signer>_merged.csv`) in `Result/merged_dataset/`.
+
+The repository already ships these files in that folder, so this is only needed for a fresh copy or your own experiments. The server (`Backend/gesture_api.py`) reads the training file `Sayandeep(Train)_merged.csv` from `Result/merged_dataset/`, and `Backend/model_train_test.py` takes the training and test CSV paths as arguments, for example `python Backend/model_train_test.py "Result/merged_dataset/Sayandeep(Train)_merged.csv" Result/merged_dataset/Abhirup_merged.csv`.
+
 ## Results
 
 **Mean accuracy on the four unseen signers: 98.70%** (10,265 of 10,400 test samples correct).
@@ -301,9 +311,17 @@ The authors are planning an IEEE conference paper on these engineered features.
 
 ## Team
 
-Made as a mini project at Techno India University under the guidance of **Subhajyoti Barman**.
+Mini project, Department of Computer Science and Business Systems (CSBS), Techno India University, West Bengal. Guide: Subhajyoti Barman, Assistant Professor.
 
-Niladri Sarkar · Abhirup Aich · Sayandeep Biswas · Adipsha Debnath · Saumabrata Saha
+| Author | Role in the dataset |
+|---|---|
+| Niladri Sarkar | Test signer |
+| Abhirup Aich | Test signer |
+| Sayandeep Biswas | Training signer |
+| Adipsha Debnath | Test signer |
+| Saumabrata Saha | Test signer |
+
+All five are both authors and signers.
 
 ## License
 
