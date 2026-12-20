@@ -20,3 +20,9 @@ model_train_test_v6.p
 #Saumabrata Saha - local GestureFlow files
 .venv/
 testing/
+
+# Local only, never pushed
+Ignore/
+Presentation/
+Report/
+Resource/

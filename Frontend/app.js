@@ -9,7 +9,7 @@
   const API = String(window.GF_API || '').replace(/\/+$/, '');   // set in config.js
   const WINDOW = 3;        // recent frames used to steady the letter
   const AGREE = 2;         // how many of them must agree
-  const HOLD_MS = 350;     // hold a sign this long to add it to the word
+  const HOLD_MS = 200;     // hold a sign this long to add it to the word
   const MAX_FPS = 60;
   const RING_LEN = 565.5;
   const CONNECTIONS = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
@@ -36,8 +36,9 @@
       el.status.hidden = true;
     } catch (err) {
       health = null;
-      showServerDown();
-      setTimeout(loadHealth, 5000);   // a sleeping hosted server needs a moment: keep trying
+      el.status.hidden = false;
+      el.status.textContent = 'Starting server\u2026';
+      setTimeout(loadHealth, 2000);   // a sleeping hosted server needs a moment: keep trying
     }
   }
 
@@ -132,8 +133,7 @@
   function onResults(res) {
     const lms = res.multiHandLandmarks || [];
     drawHands(lms);
-    if (!lms.length) { resetReading('Show your hand to the camera'); scheduleAutoSpeak(); return; }
-    cancelAutoSpeak();
+    if (!lms.length) { resetReading('Show your hand to the camera'); return; }
 
     const worlds = res.multiHandWorldLandmarks || [];
     const sides = res.multiHandedness || [];
@@ -218,76 +218,7 @@
 
   // ---- word -------------------------------------------------------------------
   function renderWord() { el.word.textContent = word; }
-  function addLetter(l) { word += l; hint(''); renderWord(); cancelAutoSpeak(); }
-
-  // Auto mode: the word is finished when the hand leaves the camera for a moment (or Space is pressed).
-  // Then fix it if needed and say it. Showing the hand again before that cancels it.
-  const AUTO_PAUSE_MS = 1500;
-  let autoTimer = null;
-  function cancelAutoSpeak() { clearTimeout(autoTimer); autoTimer = null; }
-  function scheduleAutoSpeak() {
-    if (autoTimer || !auto || !word.trim() || word.endsWith(' ')) return;
-    autoTimer = setTimeout(() => { autoTimer = null; finishWord(); }, AUTO_PAUSE_MS);
-  }
-
-  // ---- voice: male Indian English first ---------------------------------------
-  const MALE_IN = ['prabhat', 'ravi', 'rishi', 'hemant', 'madhur', 'kabir', 'arjun', 'aarav'];   // best first
-  const FEMALE = /neerja|heera|veena|kalpana|priya|aditi|swara|shruti|lekha/i;
-  let indianVoices = [], voice = null;
-
-  const isIndian = (v) => /^en[-_]IN$/i.test(v.lang);
-
-  function pickVoice(all) {
-    const indian = all.filter(isIndian);
-    const saved = localStorage.getItem('gf-voice');
-    let male = null;
-    for (const n of MALE_IN) {
-      male = indian.find((v) => v.name.toLowerCase().includes(n) && !FEMALE.test(v.name));
-      if (male) break;
-    }
-    return indian.find((v) => v.name === saved)   // the one you chose
-      || male                                     // a male en-IN voice (Prabhat, then Ravi, ...)
-      || indian[0]                                // any en-IN voice
-      || null;                                    // browser default
-  }
-
-  function renderVoices() {
-    $('voiceNote').textContent = 'Voice: ' + (voice ? voice.name : indianVoices.length ? '' : 'browser default (no Indian English voice found)');
-    const list = $('voiceList');
-    list.textContent = '';
-    indianVoices.forEach((v) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('role', 'menuitemradio');
-      b.setAttribute('aria-checked', String(v === voice));
-      b.textContent = v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*English \(India\)/, '');
-      b.title = v.name;
-      b.addEventListener('click', () => {
-        voice = v; localStorage.setItem('gf-voice', v.name);
-        renderVoices(); menu(false, true); speak('Hello');
-      });
-      list.appendChild(b);
-    });
-  }
-
-  function loadVoices() {
-    if (!('speechSynthesis' in window)) { $('voiceNote').textContent = 'Voice: speech not supported'; return; }
-    const all = speechSynthesis.getVoices();
-    indianVoices = all.filter(isIndian);
-    voice = pickVoice(all);
-    renderVoices();
-  }
-  if ('speechSynthesis' in window) {
-    speechSynthesis.addEventListener('voiceschanged', loadVoices);   // voices arrive late in Chrome / Edge
-    loadVoices();
-  }
-
-  function speak(text) {
-    if (!text.trim() || !('speechSynthesis' in window)) return;
-    const u = new SpeechSynthesisUtterance(text.trim().toLowerCase());
-    u.lang = 'en-IN'; u.rate = 0.95; u.pitch = 1;
-    try { if (voice) u.voice = voice; } catch (e) { /* fall back to lang en-IN */ }
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  }
+  function addLetter(l) { word += l; hint(''); renderWord(); }
 
   // Local word lists (served with the page, no internet): English words + common names.
   let dictionary = null;
@@ -353,57 +284,26 @@
     if (text) hintTimer = setTimeout(() => hint(''), 3000);
   }
 
-  // Auto mode: a space finishes a word. Read it aloud only if it is a real word.
-  let auto = localStorage.getItem('gf-speech') === 'auto';
-  function setMode(isAuto) {
-    auto = isAuto;
-    cancelAutoSpeak();
-    localStorage.setItem('gf-speech', auto ? 'auto' : 'manual');
-    $('autoBtn').setAttribute('aria-checked', String(auto));
-    $('manualBtn').setAttribute('aria-checked', String(!auto));
-  }
-  function menu(open, focusBack) {
-    $('modeMenu').hidden = !open;
-    $('modeBtn').setAttribute('aria-expanded', String(open));
-    if (!open && focusBack) $('modeBtn').focus();
-  }
-  $('modeBtn').addEventListener('click', () => menu($('modeMenu').hidden));
-  $('manualBtn').addEventListener('click', () => { setMode(false); menu(false, true); });
-  $('autoBtn').addEventListener('click', () => { setMode(true); menu(false, true); });
-  document.addEventListener('click', (e) => { if (!$('split').contains(e.target)) menu(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('modeMenu').hidden) menu(false, true); });
-  setMode(auto);
-
-  // Close the current word: swap in a close real word if it is misspelt, say it in Auto mode.
+  // Close the current word: swap in a close real word if it is misspelt.
   function finishWord(addSpace) {
-    cancelAutoSpeak();
     if (!word || word.endsWith(' ')) return;
     const parts = word.split(' ');
     let last = parts.pop();
-    let spoken = null;
     hint('');
-    if (!dictionary) {
-      if (auto) hint('Word list not loaded, not spoken');
-    } else if (isWord(last)) {
-      spoken = last;
-    } else {
+    if (dictionary && !isWord(last)) {
       const fix = suggest(last);
       if (fix) {
         hint(`Fixed ${last} \u2192 ${fix.toUpperCase()}`);
-        last = fix.toUpperCase(); spoken = last;
+        last = fix.toUpperCase();
         word = parts.concat(last).join(' ');
-      } else if (auto) {
-        hint('Not a word, not spoken');
       }
     }
-    if (auto && spoken) speak(spoken);
     if (addSpace !== false) word += ' ';
     renderWord();
   }
   $('spaceBtn').addEventListener('click', () => finishWord(true));
-  $('backBtn').addEventListener('click', () => { cancelAutoSpeak(); word = word.slice(0, -1); hint(''); renderWord(); });
-  $('clearBtn').addEventListener('click', () => { cancelAutoSpeak(); word = ''; hint(''); renderWord(); });
-  $('speakBtn').addEventListener('click', () => speak(word));
+  $('backBtn').addEventListener('click', () => { word = word.slice(0, -1); hint(''); renderWord(); });
+  $('clearBtn').addEventListener('click', () => { word = ''; hint(''); renderWord(); });
 
   el.startBtn.addEventListener('click', startCamera);
   el.stopBtn.addEventListener('click', stopCamera);

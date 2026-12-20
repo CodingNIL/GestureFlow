@@ -165,28 +165,6 @@ h1 { font-size: 26px; letter-spacing: 0; }
 .hint[hidden] { display: none; }
 .word-actions { gap: 8px; }
 .word-actions .btn { padding: 10px 15px; }
-/* split Speak button + mode menu */
-.split { position: relative; display: inline-flex; }
-.split-main { border-radius: 999px 0 0 999px; padding-right: 18px; }
-.word-actions .split-arrow { padding: 10px 11px 10px 9px; }
-.split-arrow { border-radius: 0 999px 999px 0; padding: 11px 12px 11px 10px; display: grid; place-items: center;
-  border-left: 1px solid rgba(255,253,246,.35); }
-.split-arrow svg { transition: transform .12s ease; }
-.split-arrow[aria-expanded="true"] svg { transform: rotate(180deg); }
-.menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 5; min-width: 120px; padding: 5px;
-  background: var(--cream); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 18px rgba(60,90,55,.2); }
-.menu[hidden] { display: none; }
-.menu { min-width: 150px; max-width: 290px; }
-.menu-sep { height: 1px; background: var(--line); margin: 5px 4px; }
-.menu-note { margin: 4px 10px 6px; font-size: 12px; line-height: 1.4; color: #7d867d; overflow-wrap: anywhere; }
-#voiceList button { font-size: 13px; font-weight: 600; }
-.menu button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left;
-  font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); background: none; border: 0; border-radius: 8px;
-  padding: 8px 10px; cursor: pointer; }
-.menu button:hover, .menu button:focus-visible { background: var(--green-light); outline: none; }
-.menu button[aria-checked="true"]::after { content: ""; width: 5px; height: 9px; margin-right: 2px; border: solid var(--green);
-  border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-1px); }
-
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* detection confidence */
