@@ -2,7 +2,7 @@
 
 **A research prototype for real-time Indian Sign Language (ISL) A-Z hand-sign detection.**
 
-Live app: **https://gestureflow-sigma.vercel.app** (frontend on Vercel, backend API on Hugging Face Spaces)
+Live app: **https://gestureflow-sigma.vercel.app** (frontend on Vercel, backend API on Render: https://gestureflow-api.onrender.com)
 
 GestureFlow reads your hand from a webcam, turns it into a compact set of engineered features, and predicts the ISL letter A-Z in real time. It is an early prototype built to study how far hand-crafted features alone can go. It recognises only the 26 ISL alphabet signs.
 
