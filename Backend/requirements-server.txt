@@ -1,4 +1,4 @@
-# Slim dependencies for hosting Backend/gesture_api.py (e.g. on Render).
+# Slim dependencies for hosting Backend/gesture_api.py (e.g. on Azure).
 # Versions match the environment the model was trained in; the saved model needs scikit-learn 1.6.1.
 numpy==1.26.4
 pandas==2.2.3

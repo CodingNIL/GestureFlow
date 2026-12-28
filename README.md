@@ -7,7 +7,7 @@
 GestureFlow is a research prototype. It watches your hand through the webcam, turns the 21 MediaPipe hand landmarks of each hand into 122 engineered features, and a small neural network (MLP) predicts which of the 26 ISL alphabet signs you are making. Letters you hold are added to a word, and a built-in auto-correct fixes common slips when you finish the word.
 
 - **Live demo:** https://gestureflow-sigma.vercel.app
-- **Backend API:** https://gestureflow-api.onrender.com (free Render tier, so the first request after a quiet spell can take up to a minute while the server wakes up)
+- **Backend API:** https://gestureflow-api.centralindia.cloudapp.azure.com (a small always-on Azure server in Central India)
 - **Dataset:** https://www.kaggle.com/datasets/niladrisarkar2006/gestureflow-isl-dataset
 
 ![GestureFlow web app](docs/ui.png)
@@ -200,7 +200,7 @@ The app runs in the browser at https://gestureflow-sigma.vercel.app.
 - **Steady letters:** a letter is accepted when at least 2 of the last 3 frames agree, so a single wrong frame does not change the result.
 - **Word builder:** hold a sign for about 200 ms to add the letter to the word. Only a letter read with more than 80% confidence is added. **Space** finishes the word, **Backspace** removes the last letter and **Clear** empties the word.
 - **Auto-correct:** when a word is finished, a misspelt word is swapped for the closest real word (within 1 or 2 edits) from a built-in word list. Swaps between letters the model tends to mix up (M/N, R/T, U/V, C/O, E/F) count as only half an edit, and the app briefly shows what it fixed.
-- **Server wake-up:** the page shows "Starting server…" until the backend answers. On the free hosting tier this can take up to a minute after a quiet spell. A GitHub Actions job (`.github/workflows/keep-awake.yml`) pings the backend every 10 minutes to keep it awake.
+- **Server wake-up:** the page shows "Starting server…" until the backend answers. The backend runs on an always-on Azure server, so this is normally a moment.
 
 ## Tech stack
 
@@ -212,7 +212,7 @@ The app runs in the browser at https://gestureflow-sigma.vercel.app.
 | Charts and evaluation | Matplotlib 3.10.0, seaborn 0.13.2 |
 | Backend | Python 3.11.9, standard-library HTTP server (`Backend/gesture_api.py`) |
 | Frontend | HTML, CSS, JavaScript (no framework) |
-| Hosting | Vercel (frontend), Render (backend) |
+| Hosting | Vercel (frontend), Microsoft Azure (backend) |
 
 The full pinned list is in `requirements.txt`. The slim list used for hosting the API is in `Backend/requirements-server.txt`.
 
@@ -239,8 +239,6 @@ GestureFlow/
 │   ├── merged_dataset/           one merged CSV per signer
 │   └── GestureFlow_train(...)_test(...)_result/   per-signer confusion matrix, report, predictions, model
 ├── docs/                         UI screenshot and diagrams used in this README
-├── .github/workflows/            keep-awake ping for the hosted backend
-├── render.yaml                   Render service definition for the backend
 ├── requirements.txt              pinned Python packages of the development environment
 └── LICENSE
 ```
@@ -271,7 +269,7 @@ python Backend/gesture_api.py
 
 Open http://127.0.0.1:8000 and press **Start camera**. The server loads the trained model from `Backend/app_model/`; add `--retrain` to train it again from the training CSV. Use `--host` and `--port` to change where it listens.
 
-Leaving `config.js` as it is makes the page use the hosted backend on Render instead.
+Leaving `config.js` as it is makes the page use the hosted backend on Azure instead.
 
 **Collect your own data, merge it and train:**
 
