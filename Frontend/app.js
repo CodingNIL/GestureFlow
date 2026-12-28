@@ -10,7 +10,7 @@
   const WINDOW = 3;        // recent frames used to steady the letter
   const AGREE = 2;         // how many of them must agree
   const HOLD_MS = 200;     // hold a sign this long to add it to the word
-  const MIN_CONF = 0.8;    // only a letter above this confidence goes into the word
+  const MIN_CONF = 0.95;   // only a letter above this confidence goes into the word
   const MAX_FPS = 60;
   const RING_LEN = 565.5;
   const CONNECTIONS = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
@@ -213,7 +213,7 @@
       const added = locked && current === heldLetter;   // a brief dip must not add it twice
       if (!added) { heldLetter = null; locked = false; }
       setRing(added ? 1 : 0);
-      if (!added) el.message.textContent = 'Needs more than 80% to be added';
+      if (!added) el.message.textContent = 'Needs more than 95% to be added';
       return;
     }
     const now = performance.now();
