@@ -198,7 +198,7 @@ The app runs in the browser at https://gestureflow-sigma.vercel.app.
 
 - **Live detection:** press **Start camera**. MediaPipe Hands runs in the browser and draws the hand skeleton on the video. The detected letter and its confidence are shown in the ring on the right.
 - **Steady letters:** a letter is accepted when at least 2 of the last 3 frames agree, so a single wrong frame does not change the result.
-- **Word builder:** hold a sign for about 200 ms to add the letter to the word. **Space** finishes the word, **Backspace** removes the last letter and **Clear** empties the word.
+- **Word builder:** hold a sign for about 200 ms to add the letter to the word. Only a letter read with more than 80% confidence is added. **Space** finishes the word, **Backspace** removes the last letter and **Clear** empties the word.
 - **Auto-correct:** when a word is finished, a misspelt word is swapped for the closest real word (within 1 or 2 edits) from a built-in word list. Swaps between letters the model tends to mix up (M/N, R/T, U/V, C/O, E/F) count as only half an edit, and the app briefly shows what it fixed.
 - **Server wake-up:** the page shows "Starting server…" until the backend answers. On the free hosting tier this can take up to a minute after a quiet spell. A GitHub Actions job (`.github/workflows/keep-awake.yml`) pings the backend every 10 minutes to keep it awake.
 
