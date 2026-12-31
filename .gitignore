@@ -24,5 +24,6 @@ testing/
 # Local only, never pushed
 Ignore/
 Presentation/
-Report/
+Report/*
+!Report/GestureFlow Encyclopedia.pdf
 Resource/
