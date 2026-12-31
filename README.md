@@ -2,6 +2,25 @@
 
 **Real-time Indian Sign Language (ISL) A-Z alphabet recognition from a webcam, built on 122 engineered hand features.**
 
+<h2 align="center">Tech Stack</h2>
+
+<p align="center">
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/python-dark.svg"><img src="docs/tech/python.svg" width="84" alt="Python"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/javascript-dark.svg"><img src="docs/tech/javascript.svg" width="84" alt="JavaScript"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/html-dark.svg"><img src="docs/tech/html.svg" width="84" alt="HTML"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/css-dark.svg"><img src="docs/tech/css.svg" width="84" alt="CSS"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/mediapipe-dark.svg"><img src="docs/tech/mediapipe.svg" width="84" alt="MediaPipe"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/scikitlearn-dark.svg"><img src="docs/tech/scikitlearn.svg" width="84" alt="scikit-learn"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/numpy-dark.svg"><img src="docs/tech/numpy.svg" width="84" alt="NumPy"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/pandas-dark.svg"><img src="docs/tech/pandas.svg" width="84" alt="pandas"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/scipy-dark.svg"><img src="docs/tech/scipy.svg" width="84" alt="SciPy"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/opencv-dark.svg"><img src="docs/tech/opencv.svg" width="84" alt="OpenCV"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/matplotlib-dark.svg"><img src="docs/tech/matplotlib.svg" width="84" alt="Matplotlib"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/seaborn-dark.svg"><img src="docs/tech/seaborn.svg" width="84" alt="seaborn"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/azure-dark.svg"><img src="docs/tech/azure.svg" width="84" alt="Azure"></picture></a>
+<a href="#tools-and-versions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tech/vercel-dark.svg"><img src="docs/tech/vercel.svg" width="84" alt="Vercel"></picture></a>
+</p>
+
 > A mini project of the 3rd year (5th semester), B.Tech in Computer Science and Business Systems (CSBS), Department of CSBS, Techno India University, West Bengal, under the guidance of Subhajyoti Barman, Assistant Professor.
 
 GestureFlow is a research prototype. It watches your hand through the webcam, turns the 21 MediaPipe hand landmarks of each hand into 122 engineered features, and a small neural network (MLP) predicts which of the 26 ISL alphabet signs you are making. Letters you hold are added to a word, and a built-in auto-correct fixes common slips when you finish the word.
@@ -25,7 +44,7 @@ GestureFlow is a research prototype. It watches your hand through the webcam, tu
 5. [Dataset](#dataset)
 6. [Results](#results)
 7. [Web app](#web-app)
-8. [Tech stack](#tech-stack)
+8. [Tools and versions](#tools-and-versions)
 9. [Folder structure](#folder-structure)
 10. [Run it locally](#run-it-locally)
 11. [API](#api)
@@ -202,7 +221,7 @@ The app runs in the browser at https://gestureflow-sigma.vercel.app.
 - **Auto-correct:** when a word is finished, a misspelt word is swapped for the closest real word (within 1 or 2 edits) from a built-in word list. Swaps between letters the model tends to mix up (M/N, R/T, U/V, C/O, E/F) count as only half an edit, and the app briefly shows what it fixed.
 - **Server wake-up:** the page shows "Starting server…" until the backend answers. The backend runs on an always-on Azure server, so this is normally a moment.
 
-## Tech stack
+## Tools and versions
 
 | Part | Tools |
 |---|---|
@@ -215,6 +234,8 @@ The app runs in the browser at https://gestureflow-sigma.vercel.app.
 | Hosting | Vercel (frontend), Microsoft Azure (backend) |
 
 The full pinned list is in `requirements.txt`. The slim list used for hosting the API is in `Backend/requirements-server.txt`.
+
+The logos at the top come from [Simple Icons](https://simpleicons.org/) (CC0) and [Devicon](https://devicon.dev/) (MIT, © 2015 konpa). The names and logos belong to their owners. The letters below them are [Inter](https://github.com/rsms/inter), SIL Open Font License 1.1.
 
 ## Folder structure
 
@@ -238,7 +259,7 @@ GestureFlow/
 ├── Result/
 │   ├── merged_dataset/           one merged CSV per signer
 │   └── GestureFlow_train(...)_test(...)_result/   per-signer confusion matrix, report, predictions, model
-├── docs/                         UI screenshot and diagrams used in this README
+├── docs/                         UI screenshot, diagrams and logos used in this README
 ├── requirements.txt              pinned Python packages of the development environment
 └── LICENSE
 ```
