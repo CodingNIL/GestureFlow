@@ -50,8 +50,9 @@ GestureFlow is a research prototype. It watches your hand through the webcam, tu
 11. [API](#api)
 12. [Limitations](#limitations)
 13. [Future work](#future-work)
-14. [Team](#team)
-15. [License](#license)
+14. [Project report](#project-report)
+15. [Team](#team)
+16. [License](#license)
 
 ---
 
@@ -259,6 +260,7 @@ GestureFlow/
 ├── Result/
 │   ├── merged_dataset/           one merged CSV per signer
 │   └── GestureFlow_train(...)_test(...)_result/   per-signer confusion matrix, report, predictions, model
+├── Report/                       the GestureFlow Encyclopedia, a guidebook of the whole project
 ├── docs/                         UI screenshot, diagrams and logos used in this README
 ├── requirements.txt              pinned Python packages of the development environment
 └── LICENSE
@@ -327,6 +329,10 @@ python Backend/model_train_test.py   # train on one signer and test on the other
 - Study how much each feature group contributes on its own.
 
 The authors are planning an IEEE conference paper on these engineered features.
+
+## Project report
+
+The full details of this project are in the [GestureFlow Encyclopedia](Report/GestureFlow%20Encyclopedia.pdf), a guidebook of 112 pages in the folder [`Report`](Report). It covers Indian Sign Language, the features, the model, the results and the web app.
 
 ## Team
 
