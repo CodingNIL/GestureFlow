@@ -51,8 +51,10 @@ GestureFlow is a research prototype. It watches your hand through the webcam, tu
 12. [Limitations](#limitations)
 13. [Future work](#future-work)
 14. [Project report](#project-report)
-15. [Team](#team)
-16. [License](#license)
+15. [Conclusion](#conclusion)
+16. [Suggestions](#suggestions)
+17. [Team](#team)
+18. [License](#license)
 
 ---
 
@@ -328,11 +330,34 @@ python Backend/model_train_test.py   # train on one signer and test on the other
 - Keep a fully held-out group of signers and sessions for a final test, and repeat training with different seeds.
 - Study how much each feature group contributes on its own.
 
-The authors are planning an IEEE conference paper on these engineered features.
+The authors are working on an IEEE conference paper on these engineered features. An extended version for all of Indian Sign Language is planned after it, as the [conclusion](#conclusion) says.
 
 ## Project report
 
 The full details of this project are in the [GestureFlow Encyclopedia](Report/GestureFlow%20Encyclopedia.pdf), a guidebook of 112 pages in the folder [`Report`](Report). It covers Indian Sign Language, the features, the model, the results and the web app.
+
+## Conclusion
+
+GestureFlow began with one question: do hand-crafted descriptors of the hand help a model to recognise ISL letters from signers it has never seen? On this dataset, the model with all 122 engineered features reached a mean accuracy of **98.70%** on four unseen signers, against 95.01% with normalised coordinates alone. [Results](#results) says how far these two numbers can be compared, and the [limitations](#limitations) are written down.
+
+**This project is complete for what it covers: the 26 static hand signs of the ISL alphabet, A to Z.** The dataset, the features, the model, the web app and the guidebook are finished, and the app is live. It does not cover the rest of Indian Sign Language, such as whole words, sentences and signs that move.
+
+**What comes next:** the authors plan to develop an extended version in the future, with the aim of covering all of Indian Sign Language. Right now, they are focusing on publishing an IEEE paper on this work. This README will be updated later to say whether the paper has been published. First ideas are under [Future work](#future-work).
+
+## Suggestions
+
+Did you find a problem, or do you have an idea? Please write it on the Issues page of this repository. The button opens a new one. You need a free GitHub account for it.
+
+<a href="https://github.com/SAYANDEEP-2003/GestureFlow/issues/new"><img src="docs/suggest.svg" alt="Write a suggestion" width="230"></a>
+
+This helps to understand it quickly:
+
+- **Where:** the web app, the code, the dataset, or the part of this README
+- **Which letter** you signed, with one hand or two, and what the app showed instead
+- **With what:** a laptop, a tablet or a phone, and which browser
+- **The light and the camera,** if the hand was not found
+
+Everyone can read an issue, so please leave out anything private, such as a picture that shows your face. You can also read [what others have written](https://github.com/SAYANDEEP-2003/GestureFlow/issues).
 
 ## Team
 
